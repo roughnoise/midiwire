@@ -45,16 +45,14 @@ const createMockMIDIAccess = () => ({
 describe("MIDIController", () => {
   let midiController
   let mockMIDIAccess
-  let originalNavigator
 
   beforeEach(() => {
     vi.clearAllMocks()
     mockMIDIAccess = createMockMIDIAccess()
-    originalNavigator = global.navigator
 
-    global.navigator = {
+    vi.stubGlobal("navigator", {
       requestMIDIAccess: vi.fn().mockResolvedValue(mockMIDIAccess),
-    }
+    })
 
     midiController = new MIDIController({
       sysex: true,
@@ -64,7 +62,7 @@ describe("MIDIController", () => {
   })
 
   afterEach(() => {
-    global.navigator = originalNavigator
+    vi.unstubAllGlobals()
   })
 
   describe("constructor", () => {

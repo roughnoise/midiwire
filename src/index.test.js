@@ -5,11 +5,8 @@ describe("createMIDIController", () => {
   let mockMIDIAccess
   let mockOutput
   let mockInput
-  let originalNavigator
 
   beforeEach(() => {
-    originalNavigator = global.navigator
-
     mockOutput = {
       id: "test-output-1",
       name: "Test Output Device",
@@ -32,18 +29,18 @@ describe("createMIDIController", () => {
       onstatechange: null,
     }
 
-    global.navigator = {
+    vi.stubGlobal("navigator", {
       requestMIDIAccess: vi.fn().mockResolvedValue(mockMIDIAccess),
-    }
+    })
 
     // Mock document methods for DataAttributeBinder
-    global.document = {
+    vi.stubGlobal("document", {
       querySelectorAll: vi.fn().mockReturnValue([]),
-    }
+    })
   })
 
   afterEach(() => {
-    global.navigator = originalNavigator
+    vi.unstubAllGlobals()
     vi.clearAllMocks()
   })
 
@@ -92,11 +89,8 @@ describe("createMIDIDeviceManager", () => {
   let mockMIDIAccess
   let mockOutput
   let mockInput
-  let originalNavigator
 
   beforeEach(() => {
-    originalNavigator = global.navigator
-
     mockOutput = {
       id: "test-output-1",
       name: "Test Output Device",
@@ -119,17 +113,17 @@ describe("createMIDIDeviceManager", () => {
       onstatechange: null,
     }
 
-    global.navigator = {
+    vi.stubGlobal("navigator", {
       requestMIDIAccess: vi.fn().mockResolvedValue(mockMIDIAccess),
-    }
+    })
 
-    global.document = {
+    vi.stubGlobal("document", {
       querySelectorAll: vi.fn().mockReturnValue([]),
-    }
+    })
   })
 
   afterEach(() => {
-    global.navigator = originalNavigator
+    vi.unstubAllGlobals()
     vi.clearAllMocks()
   })
 
@@ -171,43 +165,34 @@ describe("createMIDIDeviceManager", () => {
 })
 
 describe("isMIDISupported", () => {
-  let originalNavigator
-
-  beforeEach(() => {
-    // Save original navigator
-    originalNavigator = global.navigator
-  })
-
   afterEach(() => {
-    // Restore original navigator
-    global.navigator = originalNavigator
+    vi.unstubAllGlobals()
   })
 
   it("should return true when navigator.requestMIDIAccess is defined", () => {
-    global.navigator = {
+    vi.stubGlobal("navigator", {
       requestMIDIAccess: () => {},
-    }
+    })
 
     expect(isMIDISupported()).toBe(true)
   })
 
   it("should return false when navigator is undefined", () => {
-    // eslint-disable-next-line no-global-assign
-    global.navigator = undefined
+    vi.stubGlobal("navigator", undefined)
 
     expect(isMIDISupported()).toBe(false)
   })
 
   it("should return false when navigator.requestMIDIAccess is undefined", () => {
-    global.navigator = {}
+    vi.stubGlobal("navigator", {})
 
     expect(isMIDISupported()).toBe(false)
   })
 
   it("should return false when navigator.requestMIDIAccess is not a function", () => {
-    global.navigator = {
+    vi.stubGlobal("navigator", {
       requestMIDIAccess: "not a function",
-    }
+    })
 
     expect(isMIDISupported()).toBe(false)
   })
