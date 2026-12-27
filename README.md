@@ -1,4 +1,4 @@
-# midiwire [![CI](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/roughnoise/midiwire/branch/master/graph/badge.svg)](https://codecov.io/gh/roughnoise/midiwire) ![npm version](https://img.shields.io/npm/v/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
+# midiwire [![CI](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml) [![Coverage Status](https://coveralls.io/repos/github/roughnoise/midiwire/badge.svg?branch=master)](https://coveralls.io/github/roughnoise/midiwire?branch=master) ![npm version](https://img.shields.io/npm/v/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
 
 A modern, declarative JavaScript library for creating browser-based MIDI controllers. Build synth patch editors, hardware controllers, and MIDI utilities with simple HTML data attributes or a powerful programmatic API.
 

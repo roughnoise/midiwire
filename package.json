@@ -25,7 +25,8 @@
     "test:ui": "vitest --ui",
     "coverage": "vitest run --coverage",
     "coverage:ui": "vitest run --coverage && open coverage/index.html",
-    "lint": "biome check --write",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
     "docs": "jsdoc -c jsdoc.json"
   },
   "keywords": [
