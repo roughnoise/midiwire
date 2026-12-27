@@ -2,15 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { CONNECTION_EVENTS, MIDIConnection } from "./MIDIConnection.js"
 
 describe("MIDIConnection", () => {
-  let originalNavigator
   let mockMIDIAccess
   let mockOutput
   let mockInput
 
   beforeEach(() => {
-    // Save original navigator
-    originalNavigator = global.navigator
-
     // Create mock MIDI port objects
     mockOutput = {
       id: "test-output-1",
@@ -47,14 +43,13 @@ describe("MIDIConnection", () => {
     }
 
     // Mock navigator.requestMIDIAccess
-    global.navigator = {
+    vi.stubGlobal("navigator", {
       requestMIDIAccess: vi.fn().mockResolvedValue(mockMIDIAccess),
-    }
+    })
   })
 
   afterEach(() => {
-    // Restore original navigator
-    global.navigator = originalNavigator
+    vi.unstubAllGlobals()
     vi.clearAllMocks()
   })
 
