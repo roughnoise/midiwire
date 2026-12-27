@@ -19,8 +19,8 @@
  * - DX7 voice/parameter management
  *
  * @module midiwire
- * @see {@link https://github.com/alexferl/midiwire} for full documentation
- * @see {@link https://github.com/alexferl/midiwire#quick-start} for quick start guide
+ * @see {@link https://github.com/roughnoise/midiwire} for full documentation
+ * @see {@link https://github.com/roughnoise/midiwire#quick-start} for quick start guide
  *
  * @example
  * // Device manager with UI integration

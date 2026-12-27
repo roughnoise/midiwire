@@ -46,7 +46,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexferl/midiwire.git"
+    "url": "git+https://github.com/roughnoise/midiwire.git"
   },
   "publishConfig": {
     "provenance": true,

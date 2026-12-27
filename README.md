@@ -1,4 +1,4 @@
-# midiwire [![CI](https://github.com/alexferl/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/alexferl/midiwire/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/alexferl/midiwire/branch/master/graph/badge.svg)](https://codecov.io/gh/alexferl/midiwire) ![npm version](https://img.shields.io/npm/v/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
+# midiwire [![CI](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/roughnoise/midiwire/branch/master/graph/badge.svg)](https://codecov.io/gh/roughnoise/midiwire) ![npm version](https://img.shields.io/npm/v/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
 
 A modern, declarative JavaScript library for creating browser-based MIDI controllers. Build synth patch editors, hardware controllers, and MIDI utilities with simple HTML data attributes or a powerful programmatic API.
 
@@ -18,7 +18,7 @@ A modern, declarative JavaScript library for creating browser-based MIDI control
 - 📦 **Zero dependencies** - Lightweight and fast
 - 🔧 **Flexible API** - Works with data attributes or programmatically
 - 🎨 **Framework agnostic** - Use with vanilla JS, React, Vue, or anything else
-- 📝 **Fully documented** - [Comprehensive API documentation](https://alexferl.github.io/midiwire/module-midiwire.html) with examples
+- 📝 **Fully documented** - [Comprehensive API documentation](https://roughnoise.github.io/midiwire/module-midiwire.html) with examples
 
 ## Installation
 
@@ -118,7 +118,7 @@ connection.sendSysEx([0x41, 0x10, 0x42]); // SysEx
 
 ### Full API Documentation
 
-For complete API documentation with examples, see **[API Documentation](https://alexferl.github.io/midiwire/module-midiwire.html)**.
+For complete API documentation with examples, see **[API Documentation](https://roughnoise.github.io/midiwire/module-midiwire.html)**.
 
 ## Use Cases
 
