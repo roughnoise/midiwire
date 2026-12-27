@@ -55,7 +55,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@jsdoc/cli": "0.3.12",
+    "@jsdoc/cli": "0.3.16",
     "@vitest/coverage-v8": "4.0.18",
     "@vitest/ui": "4.0.18",
     "jsdoc": "4.0.5",
