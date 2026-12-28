@@ -24,7 +24,7 @@
  *
  * @example
  * // Device manager with UI integration
- * import { createMIDIDeviceManager } from "midiwire";
+ * import { createMIDIDeviceManager } from "@roughnoise/midiwire";
  *
  * const deviceManager = await createMIDIDeviceManager({
  *   onStatusUpdate: (message, state) => {
@@ -42,7 +42,7 @@
  *
  * @example
  * // Quick start - Auto-binding with data attributes
- * import { createMIDIController } from "midiwire";
+ * import { createMIDIController } from "@roughnoise/midiwire";
  *
  * const midi = await createMIDIController({
  *   channel: 1,
@@ -56,7 +56,7 @@
  *
  * @example
  * // Programmatic binding
- * import { MIDIController } from "midiwire";
+ * import { MIDIController } from "@roughnoise/midiwire";
  *
  * const midi = new MIDIController({ channel: 1 });
  * await midi.init();
