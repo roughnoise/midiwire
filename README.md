@@ -1,4 +1,4 @@
-# MIDIWire [![CI](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml) [![Coverage Status](https://coveralls.io/repos/github/roughnoise/midiwire/badge.svg?branch=master)](https://coveralls.io/github/roughnoise/midiwire?branch=master) ![npm version](https://img.shields.io/npm/v/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
+# MIDIWire [![CI](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml) [![Coverage Status](https://coveralls.io/repos/github/roughnoise/midiwire/badge.svg?branch=master)](https://coveralls.io/github/roughnoise/midiwire?branch=master) ![npm version](https://img.shields.io/npm/v/@roughnoise/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
 
 A modern, declarative JavaScript library for creating browser-based MIDI controllers. Build synth patch editors, hardware controllers, and MIDI utilities with simple HTML data attributes or a powerful programmatic API.
 
@@ -21,20 +21,20 @@ A modern, declarative JavaScript library for creating browser-based MIDI control
 ## Installation
 
 ```bash
-npm install midiwire
+npm install @roughnoise/midiwire
 ```
 
-Or use directly in the browser from a CDN like [jsDelivr](https://www.jsdelivr.com/package/npm/midiwire):
+Or use directly in the browser from a CDN like [jsDelivr](https://www.jsdelivr.com/package/npm/@roughnoise/midiwire):
 
 ```html
 <!-- Always gets the latest version -->
 <script type="module">
-  import { createMIDIController } from "https://cdn.jsdelivr.net/npm/midiwire/+esm";
+  import { createMIDIController } from "https://cdn.jsdelivr.net/npm/@roughnoise/midiwire/+esm";
 </script>
 
 <!-- Or specify a version if needed -->
 <script type="module">
-  import { createMIDIController } from "https://cdn.jsdelivr.net/npm/midiwire@X.Y.Z/+esm";
+  import { createMIDIController } from "https://cdn.jsdelivr.net/npm/@roughnoise/midiwire@X.Y.Z/+esm";
 </script>
 ```
 
@@ -47,7 +47,7 @@ MIDIWire provides three API levels to match your needs. Choose the one that fits
 For complete web UI integration with automatic device selectors and status management.
 
 ```javascript
-import { MIDIDeviceManager } from "midiwire";
+import { MIDIDeviceManager } from "@roughnoise/midiwire";
 
 const manager = new MIDIDeviceManager({
   onStatusUpdate: (msg, state) => console.log(msg),
@@ -77,7 +77,7 @@ midi.channel.sendCC(1, 100);
 The main programmatic API for device management, MIDI messaging, and patch handling.
 
 ```javascript
-import { MIDIController, CONTROLLER_EVENTS } from "midiwire";
+import { MIDIController, CONTROLLER_EVENTS } from "@roughnoise/midiwire";
 
 const midi = new MIDIController({ outputChannel: 1 });
 await midi.init();
@@ -101,7 +101,7 @@ midi.patch.save("My Settings");
 Direct Web MIDI API wrapper for raw MIDI access and custom implementations.
 
 ```javascript
-import { MIDIConnection } from "midiwire";
+import { MIDIConnection } from "@roughnoise/midiwire";
 
 const connection = new MIDIConnection({ sysex: true });
 await connection.requestAccess();

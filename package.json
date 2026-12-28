@@ -1,5 +1,5 @@
 {
-  "name": "midiwire",
+  "name": "@roughnoise/midiwire",
   "version": "1.0.0",
   "description": "Declarative JavaScript library for browser-based MIDI control",
   "type": "module",
