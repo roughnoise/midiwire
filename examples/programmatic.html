@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>💻 Programmatic MIDI Control Example</h1>
+  <h1>Programmatic MIDI Control</h1>
 
   <div id="status" class="status">Initializing MIDI...</div>
 
@@ -41,7 +41,7 @@
 
   <div id="connect-message" class="section">
     <h2>Not Connected</h2>
-    <p style="color: var(--text-secondary); margin-top: 10px;">
+    <p style="color: var(--rn-muted); margin-top: 10px;">
       Connect a MIDI device to use the programmatic API and experiment with knobs.
     </p>
   </div>
@@ -62,10 +62,10 @@
       <div class="knob-container">
         <div class="knob" id="cutoff-knob">
           <svg width="80" height="80" viewBox="0 0 80 80">
-            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--border)" stroke-width="8"/>
-            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--primary)" stroke-width="8"
+            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--rn-border)" stroke-width="8"/>
+            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--rn-accent)" stroke-width="8"
                     stroke-dasharray="220" stroke-dashoffset="220" id="cutoff-progress"/>
-            <line x1="40" y1="10" x2="40" y2="25" stroke="var(--text)" stroke-width="3" id="cutoff-indicator"/>
+            <line x1="40" y1="10" x2="40" y2="25" stroke="var(--rn-text)" stroke-width="3" id="cutoff-indicator"/>
           </svg>
         </div>
         <div class="knob-value">Cutoff: <span id="cutoff-value">64</span></div>
@@ -73,10 +73,10 @@
       <div class="knob-container">
         <div class="knob" id="resonance-knob">
           <svg width="80" height="80" viewBox="0 0 80 80">
-            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--border)" stroke-width="8"/>
-            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--primary)" stroke-width="8"
+            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--rn-border)" stroke-width="8"/>
+            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--rn-accent)" stroke-width="8"
                     stroke-dasharray="220" stroke-dashoffset="220" id="resonance-progress"/>
-            <line x1="40" y1="10" x2="40" y2="25" stroke="var(--text)" stroke-width="3" id="resonance-indicator"/>
+            <line x1="40" y1="10" x2="40" y2="25" stroke="var(--rn-text)" stroke-width="3" id="resonance-indicator"/>
           </svg>
         </div>
         <div class="knob-value">Resonance: <span id="resonance-value">64</span></div>
@@ -84,10 +84,10 @@
       <div class="knob-container">
         <div class="knob" id="volume-knob">
           <svg width="80" height="80" viewBox="0 0 80 80">
-            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--border)" stroke-width="8"/>
-            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--primary)" stroke-width="8"
+            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--rn-border)" stroke-width="8"/>
+            <circle cx="40" cy="40" r="35" fill="none" stroke="var(--rn-accent)" stroke-width="8"
                     stroke-dasharray="220" stroke-dashoffset="220" id="volume-progress"/>
-            <line x1="40" y1="10" x2="40" y2="25" stroke="var(--text)" stroke-width="3" id="volume-indicator"/>
+            <line x1="40" y1="10" x2="40" y2="25" stroke="var(--rn-text)" stroke-width="3" id="volume-indicator"/>
           </svg>
         </div>
         <div class="knob-value">Volume: <span id="volume-value">64</span></div>
@@ -97,7 +97,7 @@
 
   <div class="section">
     <h2>Direct MIDI Commands</h2>
-    <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 15px;">
+    <p style="color: var(--rn-muted); font-size: 14px; margin-bottom: 15px;">
       Send MIDI commands directly without DOM binding
     </p>
     <button id="chord-cmaj7">Play Cmaj7 Chord</button>
@@ -447,5 +447,11 @@ document.body.appendChild(slider);`;
 
     init();
   </script>
+
+  <footer class="site-footer">
+    <a href="https://roughnoise.com" target="_blank" rel="noopener noreferrer" class="brand-link" aria-label="ROUGHNOISE">
+      <img src="brand/roughnoise_wordmark_white.svg" alt="ROUGHNOISE" class="brand-wordmark">
+    </a>
+  </footer>
 </body>
 </html>
