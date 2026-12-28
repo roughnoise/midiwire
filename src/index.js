@@ -1,5 +1,5 @@
 /**
- * midiwire - Browser-based MIDI controller framework
+ * MIDIWire - Browser-based MIDI controller framework
  *
  * A lightweight, zero-dependency library for creating web-based MIDI controllers.
  * Features declarative HTML binding via data attributes, programmatic APIs,

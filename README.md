@@ -1,4 +1,4 @@
-# midiwire [![CI](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml) [![Coverage Status](https://coveralls.io/repos/github/roughnoise/midiwire/badge.svg?branch=master)](https://coveralls.io/github/roughnoise/midiwire?branch=master) ![npm version](https://img.shields.io/npm/v/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
+# MIDIWire [![CI](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/midiwire/actions/workflows/ci.yml) [![Coverage Status](https://coveralls.io/repos/github/roughnoise/midiwire/badge.svg?branch=master)](https://coveralls.io/github/roughnoise/midiwire?branch=master) ![npm version](https://img.shields.io/npm/v/midiwire.svg) [![Web MIDI API](https://img.shields.io/badge/Web%20MIDI-API%20Support-orange.svg)](https://caniuse.com/midi)
 
 A modern, declarative JavaScript library for creating browser-based MIDI controllers. Build synth patch editors, hardware controllers, and MIDI utilities with simple HTML data attributes or a powerful programmatic API.
 
@@ -42,7 +42,7 @@ Or use directly in the browser from a CDN like [jsDelivr](https://www.jsdelivr.c
 
 ## Quick Start
 
-midiwire provides three API levels to match your needs. Choose the one that fits your project:
+MIDIWire provides three API levels to match your needs. Choose the one that fits your project:
 
 ### High-Level API: `MIDIDeviceManager`
 
