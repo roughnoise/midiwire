@@ -7,9 +7,9 @@ export default defineConfig({
     target: "es2020",
     lib: {
       entry: resolve(import.meta.dirname, "src/index.js"),
-      name: "MIDIControls",
-      fileName: (format) => `midiwire.${format}.js`,
-      formats: ["es", "umd"],
+      name: "MIDIWire",
+      fileName: (format) => (format === "cjs" ? "midiwire.cjs" : `midiwire.${format}.js`),
+      formats: ["es", "cjs", "umd"],
     },
     rollupOptions: {
       output: {

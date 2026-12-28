@@ -2,6 +2,20 @@ import { EventEmitter } from "./EventEmitter.js"
 import { MIDIAccessError, MIDIConnectionError, MIDIDeviceError, MIDIValidationError } from "./errors.js"
 
 /**
+ * Information about a MIDI device
+ * @typedef {Object} MIDIDeviceInfo
+ * @property {string} id - Device ID
+ * @property {string} name - Device name
+ * @property {string} manufacturer - Device manufacturer
+ */
+
+/**
+ * @callback MIDIMessageCallback
+ * @param {MIDIMessageEvent} event - Incoming MIDI message event
+ * @returns {void}
+ */
+
+/**
  * Connection event constants for device connection/disconnection events.
  * Use these constants when listening for MIDI device state changes.
  *
@@ -64,7 +78,7 @@ export const CONNECTION_EVENTS = {
  */
 export class MIDIConnection extends EventEmitter {
   /**
-   * @param {Object} options
+   * @param {Object} [options]
    * @param {boolean} [options.sysex=false] - Request SysEx access
    */
   constructor(options = {}) {
@@ -212,8 +226,8 @@ export class MIDIConnection extends EventEmitter {
 
   /**
    * Connect to a MIDI input device for receiving messages
-   * @param {string|number} [device] - Device name, ID, or index (defaults to first available)
-   * @param {Function} onMessage - Callback for incoming MIDI messages
+   * @param {string|number|undefined} device - Device name, ID, or index (defaults to first available when undefined)
+   * @param {MIDIMessageCallback} onMessage - Callback for incoming MIDI messages
    * @returns {Promise<void>}
    * @throws {MIDIConnectionError} If MIDI access not initialized
    * @throws {MIDIValidationError} If onMessage is not a function
@@ -294,7 +308,7 @@ export class MIDIConnection extends EventEmitter {
 
   /**
    * Get current output device info
-   * @returns {Object|null}
+   * @returns {MIDIDeviceInfo|null}
    */
   getCurrentOutput() {
     if (!this.output) return null
@@ -308,7 +322,7 @@ export class MIDIConnection extends EventEmitter {
 
   /**
    * Get current input device info
-   * @returns {Object|null}
+   * @returns {MIDIDeviceInfo|null}
    */
   getCurrentInput() {
     if (!this.input) return null
@@ -322,7 +336,7 @@ export class MIDIConnection extends EventEmitter {
 
   /**
    * Get all available MIDI outputs
-   * @returns {Array<{id: string, name: string, manufacturer: string}>}
+   * @returns {Array<MIDIDeviceInfo>}
    */
   getOutputs() {
     if (!this.midiAccess) return []
@@ -343,7 +357,7 @@ export class MIDIConnection extends EventEmitter {
 
   /**
    * Get all available MIDI inputs
-   * @returns {Array<{id: string, name: string, manufacturer: string}>}
+   * @returns {Array<MIDIDeviceInfo>}
    */
   getInputs() {
     if (!this.midiAccess) return []

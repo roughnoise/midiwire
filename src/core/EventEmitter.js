@@ -1,4 +1,15 @@
 /**
+ * @callback EventHandler
+ * @param {any} data - Event data
+ * @returns {void}
+ */
+
+/**
+ * @callback Unsubscribe
+ * @returns {void}
+ */
+
+/**
  * Lightweight browser-compatible event emitter.
  * Provides publish/subscribe functionality for MIDI events
  * without external dependencies. Implements standard event
@@ -14,8 +25,8 @@ export class EventEmitter {
   /**
    * Register an event listener
    * @param {string} event - Event name
-   * @param {Function} handler - Event handler function
-   * @returns {Function} Unsubscribe function
+   * @param {EventHandler} handler - Event handler function
+   * @returns {Unsubscribe} Unsubscribe function
    */
   on(event, handler) {
     if (!this.events.has(event)) {
@@ -29,7 +40,7 @@ export class EventEmitter {
   /**
    * Register a one-time event listener
    * @param {string} event - Event name
-   * @param {Function} handler - Event handler function
+   * @param {EventHandler} handler - Event handler function
    */
   once(event, handler) {
     const onceHandler = (...args) => {
@@ -42,7 +53,7 @@ export class EventEmitter {
   /**
    * Remove an event listener
    * @param {string} event - Event name
-   * @param {Function} handler - Event handler function
+   * @param {EventHandler} handler - Event handler function
    */
   off(event, handler) {
     if (!this.events.has(event)) return

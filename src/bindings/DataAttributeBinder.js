@@ -1,3 +1,5 @@
+import { MIDIController } from "../core/MIDIController.js"
+
 /**
  * Declarative MIDI binding system using HTML data attributes. Enables zero-JavaScript
  * MIDI controller creation by scanning the DOM for data-midi-* attributes and automatically
@@ -46,6 +48,20 @@
  * const binder = new DataAttributeBinder(midi, "[data-midi-cc]");
  * binder.bindAll();
  */
+/**
+ * Parsed binding configuration from data-midi-* attributes
+ * @typedef {Object} ParsedBindingConfig
+ * @property {number} [cc] - 7-bit CC number
+ * @property {number} [msb] - MSB CC number for 14-bit control
+ * @property {number} [lsb] - LSB CC number for 14-bit control
+ * @property {boolean} [is14Bit] - Whether this is a 14-bit CC control
+ * @property {number} [channel] - MIDI channel override
+ * @property {number} min - Minimum input value
+ * @property {number} max - Maximum input value
+ * @property {boolean} invert - Whether to invert the value mapping
+ * @property {string} [label] - Optional display label
+ */
+
 export class DataAttributeBinder {
   /**
    * Create a new DataAttributeBinder instance for declarative MIDI binding
@@ -227,7 +243,7 @@ export class DataAttributeBinder {
    * (data-midi-cc) and 14-bit CC (data-midi-msb + data-midi-lsb) configurations.
    *
    * @param {HTMLElement} element - The element to parse attributes from
-   * @returns {Object|null} Configuration object or null if invalid
+   * @returns {ParsedBindingConfig|null} Configuration object or null if invalid
    * @private
    *
    * @example

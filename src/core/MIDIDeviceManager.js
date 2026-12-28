@@ -1,4 +1,70 @@
-import { CONTROLLER_EVENTS } from "./MIDIController.js"
+import { CONTROLLER_EVENTS, MIDIController } from "./MIDIController.js"
+
+/**
+ * Information about a MIDI device
+ * @typedef {Object} MIDIDeviceInfo
+ * @property {string} id - Device ID
+ * @property {string} name - Device name
+ * @property {string} manufacturer - Device manufacturer
+ */
+
+/**
+ * @callback DeviceManagerStatusCallback
+ * @param {string} message - Status message
+ * @param {string} state - Status state (e.g., "connected", "error")
+ * @returns {void}
+ */
+
+/**
+ * @callback DeviceManagerConnectionCallback
+ * @param {MIDIDeviceInfo|null} outputDevice - Connected output device, if any
+ * @param {MIDIDeviceInfo|null} inputDevice - Connected input device, if any
+ * @param {MIDIController|null} midi - MIDI controller instance
+ * @returns {void}
+ */
+
+/**
+ * @typedef {Object} DeviceConnectEvent
+ * @property {MIDIController} midi - MIDI controller instance
+ * @property {MIDIDeviceInfo} device - Connected device
+ * @property {string} type - Device type: "output" or "input"
+ */
+
+/**
+ * @callback DeviceConnectCallback
+ * @param {DeviceConnectEvent} event - Connection details
+ * @returns {void}
+ */
+
+/**
+ * @typedef {Object} DeviceDisconnectEvent
+ * @property {MIDIController} midi - MIDI controller instance
+ * @property {string} type - Device type: "output" or "input"
+ */
+
+/**
+ * @callback DeviceDisconnectCallback
+ * @param {DeviceDisconnectEvent} event - Disconnection details
+ * @returns {void}
+ */
+
+/**
+ * @callback DeviceListChangeCallback
+ * @returns {void}
+ */
+
+/**
+ * @callback DeviceSelectionConnectCallback
+ * @param {MIDIController} midi - MIDI controller instance
+ * @param {MIDIDeviceInfo} device - Connected device
+ * @returns {void}
+ */
+
+/**
+ * @callback DeviceSelectionDisconnectCallback
+ * @param {MIDIController} midi - MIDI controller instance
+ * @returns {void}
+ */
 
 /**
  * High-level MIDI device manager for web UIs. Provides simplified APIs for:
@@ -40,10 +106,10 @@ import { CONTROLLER_EVENTS } from "./MIDIController.js"
 export class MIDIDeviceManager {
   /**
    * Create a new MIDIDeviceManager instance
-   * @param {Object} options - Configuration options
+   * @param {Object} [options] - Configuration options
    * @param {MIDIController} [options.midiController] - MIDIController instance
-   * @param {Function} [options.onStatusUpdate] - Callback for status updates (message: string, state: string)
-   * @param {Function} [options.onConnectionUpdate] - Callback when connection status changes (outputDevice: Object, inputDevice: Object, midi: MIDIController)
+   * @param {DeviceManagerStatusCallback} [options.onStatusUpdate] - Callback for status updates
+   * @param {DeviceManagerConnectionCallback} [options.onConnectionUpdate] - Callback when connection status changes
    * @param {number} [options.channel=1] - Default MIDI channel
    */
   constructor(options = {}) {
@@ -65,9 +131,9 @@ export class MIDIDeviceManager {
    * @param {HTMLSelectElement|string} [selectors.input] - Input device dropdown element or CSS selector
    * @param {HTMLSelectElement|string} [selectors.channel] - MIDI channel dropdown element or CSS selector
    * @param {Object} [options] - Configuration options
-   * @param {Function} [options.onConnect] - Called when device connects ({ midi, device, type })
-   * @param {Function} [options.onDisconnect] - Called when device disconnects ({ midi, type })
-   * @param {Function} [options.onDeviceListChange] - Called when device list changes (for custom UI updates)
+   * @param {DeviceConnectCallback} [options.onConnect] - Called when device connects
+   * @param {DeviceDisconnectCallback} [options.onDisconnect] - Called when device disconnects
+   * @param {DeviceListChangeCallback} [options.onDeviceListChange] - Called when device list changes
    * @returns {Promise<MIDIController>} The MIDI controller instance for chaining
    */
   async setupSelectors(selectors = {}, options = {}) {
@@ -150,7 +216,7 @@ export class MIDIDeviceManager {
    * @param {Object} selectElements - Select elements to update
    * @param {HTMLSelectElement} [selectElements.output] - Output device dropdown
    * @param {HTMLSelectElement} [selectElements.input] - Input device dropdown
-   * @param {Function} [onDeviceListChange] - Callback when device list changes
+   * @param {DeviceListChangeCallback} [onDeviceListChange] - Callback when device list changes
    */
   _setupDeviceChangeListeners(selectElements = {}, onDeviceListChange) {
     if (!this.midi || this._listenersInitialized) return
@@ -230,7 +296,7 @@ export class MIDIDeviceManager {
   /**
    * Get the current list of MIDI output devices
    * @private
-   * @returns {Array<Object>} Array of MIDI output device objects
+   * @returns {Array<MIDIDeviceInfo>} Array of MIDI output device info objects
    */
   _getOutputDevices() {
     if (!this.midi) return []
@@ -240,7 +306,7 @@ export class MIDIDeviceManager {
   /**
    * Get the current list of MIDI input devices
    * @private
-   * @returns {Array<Object>} Array of MIDI input device objects
+   * @returns {Array<MIDIDeviceInfo>} Array of MIDI input device info objects
    */
   _getInputDevices() {
     if (!this.midi) return []
@@ -252,8 +318,8 @@ export class MIDIDeviceManager {
    * the user selects a device from a dropdown. Handles both connection and disconnection.
    * @private
    * @param {HTMLSelectElement} deviceSelectElement - The select element populated with output devices
-   * @param {Function} [onConnect] - Callback when device is successfully connected (midi: MIDIController, device: Object)
-   * @param {Function} [onDisconnect] - Callback when device is disconnected (midi: MIDIController)
+   * @param {DeviceSelectionConnectCallback} [onConnect] - Callback when device is successfully connected
+   * @param {DeviceSelectionDisconnectCallback} [onDisconnect] - Callback when device is disconnected
    * @returns {void}
    */
   _connectOutputDeviceSelection(deviceSelectElement, onConnect, onDisconnect) {
@@ -310,8 +376,8 @@ export class MIDIDeviceManager {
    * the user selects a device from a dropdown. Handles both connection and disconnection.
    * @private
    * @param {HTMLSelectElement} deviceSelectElement - The select element populated with input devices
-   * @param {Function} [onConnect] - Callback when device is successfully connected (midi: MIDIController, device: Object)
-   * @param {Function} [onDisconnect] - Callback when device is disconnected (midi: MIDIController)
+   * @param {DeviceSelectionConnectCallback} [onConnect] - Callback when device is successfully connected
+   * @param {DeviceSelectionDisconnectCallback} [onDisconnect] - Callback when device is disconnected
    * @returns {void}
    */
   _connectInputDeviceSelection(deviceSelectElement, onConnect, onDisconnect) {
@@ -356,9 +422,9 @@ export class MIDIDeviceManager {
    * Helper method to populate device list for either input or output devices
    * @private
    * @param {HTMLSelectElement} selectElement - The select element to populate
-   * @param {Array} devices - Array of device objects
-   * @param {Object} currentDevice - The currently connected device
-   * @param {Function} [onChange] - Optional callback
+   * @param {Array<MIDIDeviceInfo>} devices - Array of device info objects
+   * @param {MIDIDeviceInfo|null} currentDevice - The currently connected device
+   * @param {DeviceListChangeCallback} [onChange] - Optional callback
    * @param {boolean} isOutput - Whether these are output devices
    * @returns {void}
    */
@@ -406,7 +472,7 @@ export class MIDIDeviceManager {
    * selection when the current device is disconnected. Updates status message accordingly.
    * @private
    * @param {HTMLSelectElement} selectElement - The select element to populate with devices
-   * @param {Function} [onChange] - Optional callback invoked after populating the list
+   * @param {DeviceListChangeCallback} [onChange] - Optional callback invoked after populating the list
    * @returns {Promise<void>}
    */
   async _populateOutputDeviceList(selectElement, onChange) {
@@ -422,7 +488,7 @@ export class MIDIDeviceManager {
    * selection when the current input device is disconnected.
    * @private
    * @param {HTMLSelectElement} selectElement - The select element to populate with input devices
-   * @param {Function} [onChange] - Optional callback invoked after populating the list
+   * @param {DeviceListChangeCallback} [onChange] - Optional callback invoked after populating the list
    * @returns {Promise<void>}
    */
   async _populateInputDeviceList(selectElement, onChange) {

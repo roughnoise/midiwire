@@ -1,21 +1,24 @@
 {
   "name": "midiwire",
-  "version": "0.13.2",
+  "version": "1.0.0",
   "description": "Declarative JavaScript library for browser-based MIDI control",
   "type": "module",
-  "main": "./dist/midiwire.umd.js",
+  "main": "./dist/midiwire.cjs",
   "module": "./dist/midiwire.es.js",
+  "unpkg": "./dist/midiwire.umd.js",
+  "jsdelivr": "./dist/midiwire.umd.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/midiwire.es.js",
-      "require": "./dist/midiwire.umd.js"
+      "require": "./dist/midiwire.cjs"
     }
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "!src/**/*.test.js"
   ],
   "scripts": {
     "dev": "vite",

@@ -319,7 +319,7 @@ export class DX7Bank {
   /**
    * Create a DX7Bank from SysEx data
    * @param {Array<number>|ArrayBuffer|Uint8Array} data - SysEx data (4104 bytes with header/footer) or raw voice data (4096 bytes)
-   * @param {string} name - Optional bank name
+   * @param {string} [name=""] - Optional bank name
    * @returns {DX7Bank}
    * @throws {DX7ParseError} If SysEx header is invalid
    * @throws {DX7ValidationError} If data length is invalid
@@ -330,7 +330,7 @@ export class DX7Bank {
 
   /**
    * Create a DX7Bank from a JSON object
-   * @param {DX7BankJSON} json - JSON representation of a DX7 bank
+   * @param {{version: string, name: string, voices: Array<Object>}} json - JSON representation of a DX7 bank
    * @returns {DX7Bank}
    * @throws {DX7ValidationError} If JSON structure is invalid
    */
@@ -402,7 +402,7 @@ export class DX7Bank {
 
   /**
    * Convert bank to JSON format
-   * @returns {object} Bank data in JSON format
+   * @returns {{version: string, name: string, voices: Array<Object>}} Bank data in JSON format
    */
   toJSON() {
     const voices = this.voices.map((voice, index) => {
