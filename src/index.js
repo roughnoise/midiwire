@@ -71,16 +71,58 @@ import { MIDIController } from "./core/MIDIController.js"
 import { MIDIDeviceManager } from "./core/MIDIDeviceManager.js"
 
 /**
+ * Information about a MIDI device
+ * @typedef {Object} MIDIDeviceInfo
+ * @property {string} id - Device ID
+ * @property {string} name - Device name
+ * @property {string} manufacturer - Device manufacturer
+ */
+
+/**
+ * @callback StatusUpdateCallback
+ * @param {string} message - Status message
+ * @param {string} state - Status state (e.g., "connected", "error")
+ * @returns {void}
+ */
+
+/**
+ * @callback ConnectionUpdateCallback
+ * @param {MIDIDeviceInfo|null} outputDevice - Connected output device, if any
+ * @param {MIDIDeviceInfo|null} inputDevice - Connected input device, if any
+ * @param {MIDIController|null} midi - MIDI controller instance
+ * @returns {void}
+ */
+
+/**
+ * @callback ErrorCallback
+ * @param {Error} error - Error that occurred
+ * @returns {void}
+ */
+
+/**
+ * @callback DeviceManagerReadyCallback
+ * @param {MIDIController} midi - Initialized MIDI controller
+ * @param {MIDIDeviceManager} deviceManager - Initialized device manager
+ * @returns {void}
+ */
+
+/**
+ * @callback ControllerReadyCallback
+ * @param {MIDIController} controller - Initialized MIDI controller
+ * @returns {void}
+ */
+
+/**
  * Options for createMIDIDeviceManager()
  * @typedef {Object} MIDIDeviceManagerOptions
- * @property {Function} [onStatusUpdate] - Callback for status updates (message: string, state: string)
- * @property {Function} [onConnectionUpdate] - Callback when connection status changes (device: Object, midi: MIDIController)
+ * @property {StatusUpdateCallback} [onStatusUpdate] - Callback for status updates
+ * @property {ConnectionUpdateCallback} [onConnectionUpdate] - Callback when connection status changes
  * @property {number} [inputChannel=1] - Input MIDI channel (1-16)
  * @property {number} [outputChannel=1] - Output MIDI channel (1-16)
  * @property {string|number} [output] - MIDI output device name, ID, or index to auto-connect to
  * @property {boolean} [sysex=false] - Request SysEx access
- * @property {Function} [onReady] - Callback when MIDI is ready, receives (midi: MIDIController, deviceManager: MIDIDeviceManager)
- * @property {Function} [onError] - Error handler for MIDI access errors
+ * @property {DeviceManagerReadyCallback} [onReady] - Callback when MIDI is ready
+ * @property {ErrorCallback} [onError] - Error handler for MIDI access errors
  * @property {string} [selector="[data-midi-cc]"] - CSS selector for auto-binding controls
  * @property {boolean} [watchDOM=false] - Automatically bind dynamically added elements
  * @property {string|number} [input] - MIDI input device name, ID, or index to connect to
@@ -258,17 +300,17 @@ export async function createMIDIDeviceManager(options = {}) {
 
 /**
  * Options for createMIDIController()
- * @typedef {Object} MIDIControlsOptions
+ * @typedef {Object} MIDIControllerOptions
  * @property {string} [selector="[data-midi-cc]"] - CSS selector for auto-binding elements that have data-midi-* attributes
  * @property {number} [inputChannel=1] - Input MIDI channel (1-16)
  * @property {number} [outputChannel=1] - Output MIDI channel (1-16)
  * @property {string|number} [output] - MIDI output device name, ID, or index to auto-connect to
+ * @property {string|number} [input] - MIDI input device name, ID, or index to connect to for receiving MIDI
  * @property {boolean} [sysex=false] - Request SysEx access for sending/receiving system exclusive messages
  * @property {boolean} [autoConnect=true] - Auto-connect to first available output device
  * @property {boolean} [watchDOM=false] - Automatically bind dynamically added elements using MutationObserver
- * @property {Function} [onReady] - Callback when MIDI is ready, receives (controller) as parameter
- * @property {Function} [onError] - Error handler for MIDI access errors
- * @property {string|number} [input] - MIDI input device name, ID, or index to connect to for receiving MIDI
+ * @property {ControllerReadyCallback} [onReady] - Callback when MIDI is ready
+ * @property {ErrorCallback} [onError] - Error handler for MIDI access errors
  *
  * @example
  * // Basic auto-binding
@@ -301,7 +343,7 @@ export async function createMIDIDeviceManager(options = {}) {
  * creates a MIDIController instance, initializes it, and optionally sets up declarative binding
  * using DataAttributeBinder. Perfect for getting started quickly or when using data attributes.
  *
- * @param {MIDIControlsOptions} [options={}] - Configuration options
+ * @param {MIDIControllerOptions} [options={}] - Configuration options
  * @returns {Promise<MIDIController>} A promise resolving to the initialized MIDIController instance
  * @throws {MIDIAccessError} If MIDI access is denied or browser doesn't support Web MIDI API
  *

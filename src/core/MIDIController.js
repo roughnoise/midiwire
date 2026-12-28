@@ -4,9 +4,66 @@ import { MIDIValidationError } from "./errors.js"
 import { CONNECTION_EVENTS, MIDIConnection } from "./MIDIConnection.js"
 
 /**
+ * Information about a MIDI device
+ * @typedef {Object} MIDIDeviceInfo
+ * @property {string} id - Device ID
+ * @property {string} name - Device name
+ * @property {string} manufacturer - Device manufacturer
+ */
+
+/**
+ * @callback InputCallback
+ * @param {number} value - Normalized element value
+ * @returns {void}
+ */
+
+/**
+ * @callback ControllerReadyCallback
+ * @param {MIDIController} controller - Initialized controller
+ * @returns {void}
+ */
+
+/**
+ * @callback ControllerErrorCallback
+ * @param {Error} error - Error that occurred
+ * @returns {void}
+ */
+
+/**
+ * @callback UnbindFunction
+ * @returns {void}
+ */
+
+/**
+ * Binding configuration for MIDIController#bind
+ * @typedef {Object} BindConfig
+ * @property {number} [cc] - CC number (0-127, e.g., 7 for volume, 74 for filter cutoff)
+ * @property {number} [min=0] - Minimum input value (auto-detected from element if available)
+ * @property {number} [max=127] - Maximum input value (auto-detected from element if available)
+ * @property {number} [channel] - MIDI channel (defaults to controller's default channel)
+ * @property {boolean} [invert=false] - Invert the value mapping
+ * @property {boolean} [is14Bit=false] - Use 14-bit CC (MSB + LSB, requires msb/lsb config)
+ * @property {number} [msb] - MSB CC number for 14-bit control
+ * @property {number} [lsb] - LSB CC number for 14-bit control
+ * @property {InputCallback} [onInput] - Optional callback for value updates (receives normalized element value)
+ */
+
+/**
+ * Options for MIDIController#bind
+ * @typedef {Object} BindOptions
+ * @property {number} [debounce=0] - Debounce delay in ms for high-frequency updates
+ */
+
+/**
+ * Incoming MIDI message event data
+ * @typedef {Object} MIDIMessageData
+ * @property {Array<number>|Uint8Array} data - MIDI message bytes
+ * @property {number} [midiwire] - Timestamp
+ */
+
+/**
  * Complete patch data structure for saving/loading controller state
  * @typedef {Object} PatchData
- * @memberof MIDIController
  * @property {string} name - Patch/preset name
  * @property {string|null} device - Output device name (if saved with device)
  * @property {string} timestamp - ISO timestamp when patch was created
@@ -36,9 +93,8 @@ import { CONNECTION_EVENTS, MIDIConnection } from "./MIDIConnection.js"
 /**
  * Channel-specific MIDI data
  * @typedef {Object} ChannelData
- * @memberof MIDIController
  * @property {Object.<number, number>} ccs - Control Change values indexed by CC number (0-127)
- * @property {Object.<number, number>} notes - Note on/off states indexed by note number (0-127)
+ * @property {Object.<number, number>} [notes] - Note on/off states indexed by note number (0-127)
  * @property {number} [program] - Program change value for the channel (0-127)
  * @property {number} [pitchBend] - Pitch bend value for the channel (0-16383, center=8192)
  * @property {number} [monoPressure] - Channel pressure/aftertouch value (0-127)
@@ -48,14 +104,13 @@ import { CONNECTION_EVENTS, MIDIConnection } from "./MIDIConnection.js"
 /**
  * Control binding settings
  * @typedef {Object} SettingData
- * @memberof MIDIController
  * @property {number} min - Minimum input value
  * @property {number} max - Maximum input value
  * @property {boolean} invert - Whether to invert the value mapping
  * @property {boolean} is14Bit - Whether this is a 14-bit CC control
  * @property {string|null} label - Optional display label
  * @property {string|null} elementId - Associated DOM element ID
- * @property {Function|null} onInput - Optional callback for value updates
+ * @property {InputCallback|null} onInput - Optional callback for value updates
  */
 
 /**
@@ -244,15 +299,15 @@ export const CONTROLLER_EVENTS = {
  */
 export class MIDIController extends EventEmitter {
   /**
-   * @param {Object} options
+   * @param {Object} [options]
    * @param {number} [options.inputChannel=1] - Input MIDI channel (1-16)
    * @param {number} [options.outputChannel=1] - Output MIDI channel (1-16)
    * @param {string|number} [options.output] - MIDI output device
    * @param {string|number} [options.input] - MIDI input device
    * @param {boolean} [options.sysex=false] - Request SysEx access
    * @param {boolean} [options.autoConnect=true] - Auto-connect to first available output
-   * @param {Function} [options.onReady] - Callback when MIDI is ready
-   * @param {Function} [options.onError] - Error handler
+   * @param {ControllerReadyCallback} [options.onReady] - Callback when MIDI is ready
+   * @param {ControllerErrorCallback} [options.onError] - Error handler
    */
   constructor(options = {}) {
     super()
@@ -439,7 +494,7 @@ export class MIDIController extends EventEmitter {
       disconnectOutput: this._disconnectOutput.bind(this),
       /**
        * Get current output device info
-       * @returns {Object|null} Device info with id, name, manufacturer
+       * @returns {MIDIDeviceInfo|null} Device info
        * @example
        * const device = midi.device.getCurrentOutput();
        * if (device) {
@@ -449,7 +504,7 @@ export class MIDIController extends EventEmitter {
       getCurrentOutput: this._getCurrentOutput.bind(this),
       /**
        * Get current input device info
-       * @returns {Object|null} Device info with id, name, manufacturer
+       * @returns {MIDIDeviceInfo|null} Device info
        */
       getCurrentInput: this._getCurrentInput.bind(this),
       /**
@@ -779,7 +834,7 @@ export class MIDIController extends EventEmitter {
       /**
        * Save a patch to localStorage
        * @param {string} name - Patch name
-       * @param {Object} [patch] - Optional patch object (will use get() if not provided)
+       * @param {PatchData} [patch] - Optional patch object (will use get() if not provided)
        * @returns {string} Storage key used
        * @example
        * midi.patch.save("My Favorite Settings");
@@ -823,19 +878,9 @@ export class MIDIController extends EventEmitter {
    * Sends initial MIDI value when binding if controller is initialized.
    *
    * @param {HTMLElement} element - DOM element to bind (e.g., input range, number input)
-   * @param {Object} config - Binding configuration
-   * @param {number} config.cc - CC number (0-127, e.g., 7 for volume, 74 for filter cutoff)
-   * @param {number} [config.min=0] - Minimum input value (auto-detected from element if available)
-   * @param {number} [config.max=127] - Maximum input value (auto-detected from element if available)
-   * @param {number} [config.channel] - MIDI channel (defaults to controller's default channel)
-   * @param {boolean} [config.invert=false] - Invert the value mapping
-   * @param {boolean} [config.is14Bit=false] - Use 14-bit CC (MSB + LSB, requires msb/lsb config)
-   * @param {number} [config.msb] - MSB CC number for 14-bit control
-   * @param {number} [config.lsb] - LSB CC number for 14-bit control
-   * @param {Function} [config.onInput] - Optional callback for value updates (receives normalized element value)
-   * @param {Object} [options={}] - Additional options
-   * @param {number} [options.debounce=0] - Debounce delay in ms for high-frequency updates
-   * @returns {Function} Unbind function - Call to remove binding and cleanup event listeners
+   * @param {BindConfig} config - Binding configuration
+   * @param {BindOptions} [options={}] - Additional options
+   * @returns {UnbindFunction} Unbind function - Call to remove binding and cleanup event listeners
    *
    * @example
    * // Basic slider binding
@@ -897,8 +942,8 @@ export class MIDIController extends EventEmitter {
    * Create a binding between an element and MIDI CC
    * @private
    * @param {HTMLElement} element - DOM element to bind
-   * @param {Object} config - Binding configuration
-   * @param {Object} options - Additional binding options
+   * @param {BindConfig} config - Binding configuration
+   * @param {BindOptions} [options={}] - Additional binding options
    * @returns {Object} Binding object with element, config, handler, and destroy function
    */
   _createBinding(element, config, options = {}) {
@@ -1111,7 +1156,7 @@ export class MIDIController extends EventEmitter {
   /**
    * Get current output device information
    * @private
-   * @returns {Object|null} Current output device info with id, name, manufacturer or null if not connected
+   * @returns {MIDIDeviceInfo|null} Current output device info or null if not connected
    */
   _getCurrentOutput() {
     return this.connection?.getCurrentOutput() || null
@@ -1120,7 +1165,7 @@ export class MIDIController extends EventEmitter {
   /**
    * Get current input device information
    * @private
-   * @returns {Object|null} Current input device info with id, name, manufacturer or null if not connected
+   * @returns {MIDIDeviceInfo|null} Current input device info or null if not connected
    */
   _getCurrentInput() {
     return this.connection?.getCurrentInput() || null
@@ -1129,7 +1174,7 @@ export class MIDIController extends EventEmitter {
   /**
    * Get list of available MIDI output devices
    * @private
-   * @returns {Array<Object>} Array of output device objects with id, name, manufacturer
+   * @returns {Array<MIDIDeviceInfo>} Array of output device info objects
    */
   _getOutputs() {
     return this.connection?.getOutputs() || []
@@ -1138,7 +1183,7 @@ export class MIDIController extends EventEmitter {
   /**
    * Get list of available MIDI input devices
    * @private
-   * @returns {Array<Object>} Array of input device objects with id, name, manufacturer
+   * @returns {Array<MIDIDeviceInfo>} Array of input device info objects
    */
   _getInputs() {
     return this.connection?.getInputs() || []
@@ -1730,9 +1775,7 @@ export class MIDIController extends EventEmitter {
   /**
    * Handle incoming MIDI messages from input device
    * @private
-   * @param {Object} event - MIDI message event
-   * @param {Array<number>} event.data - MIDI message bytes
-   * @param {number} event.midiwire - Timestamp
+   * @param {MIDIMessageData} event - MIDI message event
    * @returns {void}
    */
   _handleMIDIMessage(event) {

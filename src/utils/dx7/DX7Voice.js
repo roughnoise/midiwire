@@ -23,46 +23,31 @@ import { DX7ParseError, DX7ValidationError } from "../../core/errors.js"
 import { DX7Bank } from "./DX7Bank.js"
 
 /**
+ * DX7 envelope generator (rates and levels)
+ * @typedef {Object} DX7EnvelopeJSON
+ * @property {number[]} rates - Four rate values
+ * @property {number[]} levels - Four level values
+ */
+
+/**
  * JSON representation of a DX7 operator (human-readable)
  * @typedef {Object} DX7OperatorJSON
- * @memberof DX7Voice
  * @property {number} id - Operator number (1-6)
- * @property {Object} osc - Oscillator parameters (frequency, detune)
- * @property {Object} eg - Envelope generator (rates and levels)
- * @property {Object} key - Key scaling parameters (break point, velocity)
- * @property {Object} output - Output parameters (level, amp mod sensitivity)
- * @property {Object} scale - Keyboard scaling (left/right curves and depths)
+ * @property {{detune: number, freq: {coarse: number, fine: number, mode: string}}} osc - Oscillator parameters
+ * @property {DX7EnvelopeJSON} eg - Envelope generator
+ * @property {{velocity: number, scaling: number, breakPoint: string}} key - Key scaling parameters
+ * @property {{level: number, ampModSens: number}} output - Output parameters
+ * @property {{left: {depth: number, curve: string}, right: {depth: number, curve: string}}} scale - Keyboard scaling
  */
 
 /**
  * JSON representation of a DX7 voice (patch)
  * @typedef {Object} DX7VoiceJSON
- * @memberof DX7Voice
  * @property {string} name - Voice/patch name (max 10 characters)
  * @property {DX7OperatorJSON[]} operators - Array of 6 operators
- * @property {Object} pitchEG - Pitch envelope generator (rates and levels)
- * @property {Object} lfo - Low frequency oscillator parameters
- * @property {Object} global - Global voice parameters (algorithm, feedback, transpose, etc.)
- */
-
-/**
- * JSON representation of a DX7 voice with bank index
- * @typedef {Object} DX7VoiceIndexJSON
- * @memberof DX7Voice
- * @property {number} index - Voice index in bank (1-32)
- * @property {string} name - Voice/patch name
- * @property {DX7OperatorJSON[]} operators - Array of 6 operators
- * @property {Object} pitchEG - Pitch envelope parameters
- * @property {Object} lfo - LFO parameters
- * @property {Object} global - Global voice parameters
- */
-
-/**
- * @typedef {Object} DX7BankJSON - JSON representation of a DX7 bank
- * @memberof DX7Voice
- * @property {string} version - Version string (e.g., "1.0")
- * @property {string} name - Bank name (e.g., filename)
- * @property {DX7VoiceIndexJSON[]} voices - Array of 32 voices
+ * @property {DX7EnvelopeJSON} pitchEG - Pitch envelope generator
+ * @property {{speed: number, delay: number, pmDepth: number, amDepth: number, keySync: boolean, wave: string}} lfo - Low frequency oscillator parameters
+ * @property {{algorithm: number, feedback: number, oscKeySync: boolean, pitchModSens: number, transpose: number}} global - Global voice parameters
  */
 
 /**
@@ -1413,7 +1398,7 @@ export class DX7Voice {
 
   /**
    * Convert voice to JSON format
-   * @returns {object} Voice data in JSON format
+   * @returns {DX7VoiceJSON} Voice data in JSON format
    */
   toJSON() {
     const unpacked = this.unpack()
