@@ -9,7 +9,7 @@
 :root {
   color-scheme: dark;
 
-  /* ROUGHNOISE palette, shared with the website and the plug-in editors. */
+  /* RoughNoise palette, shared with the website and the plug-in editors. */
   --rn-bg: #080a0e;
   --rn-surface: #0e1118;
   --rn-raised: #151921;
